@@ -107,6 +107,17 @@ export const createPost = async () => {
   return post;
 };
 
+/** False when a mod removed or deleted the post, so a new one can be made. */
+const stillUp = async (id: string): Promise<boolean> => {
+  try {
+    const post = await reddit.getPostById(id as `t3_${string}`);
+    return !post.removed && !post.spam;
+  } catch (error) {
+    console.error(`could not check post ${id}: ${error}`);
+    return true;
+  }
+};
+
 /** For the scheduler: one post per door, even if a mod already made it. */
 export const createDailyPostOnce = async (): Promise<{
   created: boolean;
@@ -114,7 +125,9 @@ export const createDailyPostOnce = async (): Promise<{
 }> => {
   const { number } = doorForDay(utcDayIndex());
   const existing = await redis.get(dailyKey(number));
-  if (existing) return { created: false, id: existing };
+  if (existing && (await stillUp(existing))) {
+    return { created: false, id: existing };
+  }
   const post = await createPost();
   return { created: true, id: post.id };
 };
