@@ -28,27 +28,6 @@
         "location": "subreddit",
         "forUserType": "moderator",
         "endpoint": "/internal/menu/post-create"
-      },
-      {
-        "label": "Test: finish next day",
-        "description": "Streak test tool",
-        "location": "post",
-        "forUserType": "moderator",
-        "endpoint": "/internal/menu/spike-finish"
-      },
-      {
-        "label": "Test: skip a day",
-        "description": "Streak test tool",
-        "location": "post",
-        "forUserType": "moderator",
-        "endpoint": "/internal/menu/spike-skip"
-      },
-      {
-        "label": "Test: reset streak",
-        "description": "Streak test tool",
-        "location": "post",
-        "forUserType": "moderator",
-        "endpoint": "/internal/menu/spike-reset"
       }
     ]
   },

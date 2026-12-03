@@ -57,7 +57,3 @@ export async function finishDay(args: {
   }
   return { state, changed, flair: text };
 }
-
-export async function resetStreak(userId: string): Promise<void> {
-  await redis.del(streakKey(userId));
-}
