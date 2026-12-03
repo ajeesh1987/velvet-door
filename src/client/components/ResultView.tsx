@@ -1,3 +1,4 @@
+import { navigateTo } from '@devvit/web/client';
 import { useEffect, useState } from 'react';
 import {
   GRADE_LABEL,
@@ -68,7 +69,7 @@ const SharePanel = ({ onActive }: { onActive: (on: boolean) => void }) => {
     return (
       <section className="border-gold/40 bg-panel shrink-0 rounded-xl border p-2.5">
         <p className="text-muted mb-1 text-[11px] tracking-wide uppercase">
-          This comment will be posted as you
+          This comment will be posted to the thread
         </p>
         <pre className="bg-card text-cream rounded-lg p-2 font-sans text-[13px] leading-snug whitespace-pre-wrap">
           {state.text}
@@ -125,7 +126,9 @@ const JoinButton = ({ subreddit }: { subreddit: string }) => {
       await trpc.door.subscribe.mutate();
       setStep('done');
     } catch {
+      // Not allowed to join for the player: open the subreddit so they can.
       setStep('error');
+      navigateTo(`https://www.reddit.com/r/${subreddit}`);
     }
   };
   if (step === 'done') {
@@ -143,7 +146,7 @@ const JoinButton = ({ subreddit }: { subreddit: string }) => {
       className="text-gold-soft shrink-0 cursor-pointer text-center text-[13px] underline underline-offset-2 disabled:opacity-60"
     >
       {step === 'error'
-        ? "Couldn't join. Try again?"
+        ? `Open r/${subreddit} and tap Join`
         : `Join r/${subreddit} for tomorrow's door`}
     </button>
   );

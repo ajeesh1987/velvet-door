@@ -141,7 +141,12 @@ export const appRouter = t.router({
       return { text: hintText(attr, total) };
     }),
     subscribe: publicProcedure.mutation(async () => {
-      await reddit.subscribeToCurrentSubreddit();
+      try {
+        await reddit.subscribeToCurrentSubreddit();
+      } catch (error) {
+        console.error(`subscribe failed: ${error}`);
+        throw new TRPCError({ code: 'INTERNAL_SERVER_ERROR' });
+      }
       return { joined: true as const };
     }),
     sharePreview: publicProcedure.query(async () => {
@@ -164,7 +169,18 @@ export const appRouter = t.router({
       if ((await redis.get(sharedKey(door.number, userId))) === '1') {
         return { posted: true as const, again: true as const };
       }
-      await reddit.submitComment({ id: postId, text, runAs: 'USER' });
+      try {
+        await reddit.submitComment({ id: postId, text, runAs: 'USER' });
+      } catch (error) {
+        // Apps Reddit has not approved cannot act as the user. Post from the
+        // app account instead, with the player's name on the first line.
+        console.error(`share as user failed, using app account: ${error}`);
+        const name = await reddit.getCurrentUsername();
+        await reddit.submitComment({
+          id: postId,
+          text: name ? `**${name}**\n\n${text}` : text,
+        });
+      }
       await redis.set(sharedKey(door.number, userId), '1');
       return { posted: true as const, again: false as const };
     }),
