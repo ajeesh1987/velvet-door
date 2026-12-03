@@ -126,6 +126,10 @@ export const App = () => {
 
   const startExam = async () => {
     if (phase !== 'idle') return;
+    if (door && !door.signedIn) {
+      setNote('Log in to Reddit to take the exam.');
+      return;
+    }
     try {
       const view = await trpc.door.examStart.mutate();
       setExam(view);
@@ -359,7 +363,7 @@ export const App = () => {
             >
               Send guest
             </button>
-            {sent >= MIN_PROBES ? (
+            {sent >= MIN_PROBES && door?.signedIn ? (
               <button
                 type="button"
                 onClick={() => void startExam()}
