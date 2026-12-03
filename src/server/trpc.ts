@@ -95,6 +95,7 @@ export const appRouter = t.router({
         streak: { count: streakDays, rank: rankFor(streakDays)?.name ?? null },
         subreddit: context.subredditName ?? null,
         crowd: { players: crowd.players, cracked: crowd.cracked },
+        signedIn: Boolean(userId),
         exam: result ? null : examView(door, calls),
         result,
         number: door.number,

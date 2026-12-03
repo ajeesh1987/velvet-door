@@ -371,6 +371,15 @@ export const App = () => {
           </div>
         </>
       )}
+      {door && !door.signedIn ? (
+        <p
+          className="text-gold-soft shrink-0 text-center text-[13px]"
+          role="status"
+        >
+          Log in to Reddit to play. Your guests, exam and streak need an
+          account.
+        </p>
+      ) : null}
       {door ? null : (
         <p
           className="text-muted shrink-0 text-center text-[13px]"

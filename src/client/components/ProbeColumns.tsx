@@ -59,7 +59,7 @@ export const ProbeColumns = ({
         return (
           <section key={col.title} className="flex min-h-0 flex-col gap-1">
             <h2 className={cn('text-[12px] font-medium', col.tone)}>
-              {col.title} ({rows.filter((r) => !r.starter).length})
+              {col.title}
             </h2>
             <ul className="flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto pr-0.5">
               {rows.map((item) => (
