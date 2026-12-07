@@ -44,9 +44,13 @@ const postRecap = async (post: { id: `t3_${string}` }): Promise<void> => {
       answer: yesterday.entry.answer,
       stats: await loadStats(yesterday.number),
     });
-    if (!text) return;
     const comment = await reddit.submitComment({ id: post.id, text });
     await redis.set(key, comment.id);
+    try {
+      await comment.approve();
+    } catch (error) {
+      console.error(`recap approve skipped: ${error}`);
+    }
     try {
       await comment.distinguish(true);
     } catch (error) {

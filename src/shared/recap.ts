@@ -9,14 +9,20 @@ export interface DoorStats {
 
 export const EMPTY_STATS: DoorStats = { players: 0, cracked: 0, probes: 0 };
 
-/** The app's comment on a new daily post. Null when nobody played. */
+/** The app's comment on a new daily post. */
 export const recapText = (args: {
   doorNumber: number;
   answer: string;
   stats: DoorStats;
-}): string | null => {
+}): string => {
   const { doorNumber, answer, stats } = args;
-  if (stats.players <= 0) return null;
+  if (stats.players <= 0) {
+    return [
+      `**Yesterday's door (#${doorNumber})**`,
+      `The rule was: ${answer}`,
+      'Nobody tried it. Today\u2019s door is waiting, so be the first to crack it.',
+    ].join('\n\n');
+  }
   const pct = Math.round((stats.cracked / stats.players) * 100);
   const avg = (stats.probes / stats.players).toFixed(1);
   const who =
